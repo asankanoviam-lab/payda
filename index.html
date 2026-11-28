@@ -1205,7 +1205,7 @@ function draw(){const y=x(),l=lang();if(typeof sellerUI==='function')try{sellerU
  $('h-brand').textContent=CFG.brand;$('hl-home').textContent=y.home;$('hl-tips').textContent=y.tips;$('hl-pay').textContent=CFG.mode==='donate'?y.payNav:y.pay;
  $('hl-ru').classList.toggle('on',l==='ru');$('hl-ky').classList.toggle('on',l==='ky');
  $('hh1').textContent=y.h1;$('hsub').textContent=y.sub;chip();$('h-tools').textContent=y.tools;$('h-tipsT').textContent=y.tipsT;
- $('toolgrid').innerHTML=y.cards.map(c=>c[0]?`<a class="tool" href="#${c[0]}"><div class="ic">${ICON[c[0]]}</div><h3></h3><p></p><div class="tst">${y.open}</div></a>`:`<div class="tool soon"><div class="ic">${ICON.x}</div><h3></h3><p></p><div class="tst">${y.soon}</div></div>`).join('');
+ $('toolgrid').innerHTML=y.cards.map(c=>(c[0]&&(c[0]==='pdd'||window.PAYDA_ME))?`<a class="tool" href="#${c[0]}"><div class="ic">${ICON[c[0]]}</div><h3></h3><p></p><div class="tst">${y.open}</div></a>`:`<div class="tool soon"><div class="ic">${ICON.x}</div><h3></h3><p></p><div class="tst">${y.soon}</div></div>`).join('');
  [...$('toolgrid').children].forEach((el,i)=>{el.querySelector('h3').textContent=y.cards[i][1];el.querySelector('p').textContent=y.cards[i][2]});
  fillTips($('tiplist1'),TIPS.slice(0,3));fillTips($('tiplist'),TIPS);$('t-h').textContent=y.tips;
  ['tb-back','pb-back','bb-back'].forEach(i=>$(i).textContent=y.back);
@@ -1308,7 +1308,7 @@ $('sh-copy').onclick=async()=>{const y=sx();const t=y.sList+': '+(SH._list||[]).
 function sellerUI(){const y=sx();document.querySelectorAll('[data-s]').forEach(e=>{const v=y[e.dataset.s];if(typeof v==='string')e.textContent=v});prDraw();shDraw()}
 
 const VIEWS=['home','tips','pay','biz','pdd','profit','ship'],GATED=['biz','pdd'];
-function route(){let r=location.hash.slice(1)||'home';if(!VIEWS.includes(r))return;
+function route(){let r=location.hash.slice(1)||'home';if(!VIEWS.includes(r))return;if(!window.PAYDA_ME&&['biz','profit','ship'].includes(r)){location.replace('#home');return}
  if(GATED.includes(r)&&!canUse()){H.want=r;sv();location.replace('#pay');return}
  VIEWS.forEach(v=>$('v-'+v).classList.toggle('on',v===r));
  if(r==='pay')draw();
