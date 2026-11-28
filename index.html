@@ -207,7 +207,15 @@ html{scroll-padding-top:70px}
 @media(max-width:760px){.h-hero-in,.calc{grid-template-columns:minmax(0,1fr)}.res{position:static}}
 </style>
 
-<script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r)return}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");ym(114746716,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:false});</script><noscript><div><img src="https://mc.yandex.ru/watch/114746716" style="position:absolute;left:-9999px" alt=""></div></noscript>
+<script>
+(function(){try{var q=location.search;if(/[?&]me=1/.test(q))localStorage.setItem('payda_me','1');if(/[?&]me=0/.test(q))localStorage.removeItem('payda_me');}catch(e){}
+window.PAYDA_ME=(function(){try{return localStorage.getItem('payda_me')==='1'}catch(e){return false}})();
+window.yg=function(goal,params){try{if(!window.PAYDA_ME&&window.ym){ym(114746716,'reachGoal',goal);if(params)ym(114746716,'params',params);}}catch(e){}};
+if(window.PAYDA_ME)return;
+(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r)return}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");
+ym(114746716,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,trackHash:true,webvisor:false});
+})();
+</script>
 </head>
 <body>
 <div class="hub-bar">
@@ -747,7 +755,7 @@ function tkUI(){const x=t();$('tk-tag').textContent=x.tkTag;$('tk-h').textConten
 
 /* ---------- Звук ---------- */
 let AC=null;
-function snd(k){if(!S.snd)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const a=AC,n=a.currentTime;
+function snd(k){if(!window._pddPlayed&&(k==='ok'||k==='bad')){window._pddPlayed=1;window.yg&&yg('pdd_play',{'ПДД':'начал решать'});}if(!S.snd)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const a=AC,n=a.currentTime;
  const tone=(f,d,type,v,at)=>{const o=a.createOscillator(),gg=a.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,n+(at||0));gg.gain.setValueAtTime(v||.15,n+(at||0));gg.gain.exponentialRampToValueAtTime(.001,n+(at||0)+d);o.connect(gg).connect(a.destination);o.start(n+(at||0));o.stop(n+(at||0)+d)};
  if(k==='ok'){tone(660,.15,'triangle',.18);tone(990,.25,'triangle',.18,.12)}
  else if(k==='go'){const o=a.createOscillator(),gg=a.createGain();o.type='sawtooth';o.frequency.setValueAtTime(70,n);o.frequency.linearRampToValueAtTime(140,n+1);gg.gain.setValueAtTime(.05,n);gg.gain.linearRampToValueAtTime(.001,n+1.1);o.connect(gg).connect(a.destination);o.start(n);o.stop(n+1.1)}
@@ -871,7 +879,7 @@ function answer(k,b){
 }
 function tow(){const x=t();$('pg').style.width='0';$('qwrap').innerHTML=`<h2 class="q"></h2><p></p><p><button class="btn y" id="ag"></button> <button class="btn g" id="bk"></button></p>`;
   $('qwrap').querySelector('h2').textContent=x.tow;$('qwrap').querySelector('p').textContent=x.towD;$('ag').textContent=x.again;$('bk').textContent=x.map;$('ag').onclick=()=>startLevel(G.li);$('bk').onclick=closeQ}
-function finish(timeout){
+function finish(timeout){window.yg&&yg('pdd_finish',{'ПДД':'закончил тест'});
   clearInterval(timer);const x=t(),n=G.qs.length;$('pg').style.width='100%';let h,big,p;
   if(G.mode==='level'){if(G.li===S.done&&S.done<L.length)S.done++;S.xp+=30;h=x.win;big='+'+(G.ok*10+30);p=x.winD(G.ok,n)}
   else if(G.mode==='ticket'){S.tk=S.tk||{};S.tk[G.li]=Math.max(S.tk[G.li]||0,G.ok);h=x.tk(G.li+1);big=x.exRes(G.ok,n);p=n-G.ok<=2?x.tkPass:x.tkFail}
